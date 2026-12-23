@@ -61,7 +61,8 @@ test('All local script, stylesheet, and internal page references resolve cleanly
         if (ref === '#') continue; // Dynamic placeholder (updated by JS on drawer open)
         assert.ok(ids.has(ref.slice(1)), `${file} has broken anchor: ${ref}`);
       } else {
-        const [relFile, hash] = ref.split('#');
+        const [relFileWithQuery, hash] = ref.split('#');
+        const relFile = relFileWithQuery.split('?')[0];
         const targetPath = path.join(ROOT, relFile);
         assert.ok(fs.existsSync(targetPath), `${file} references missing file: ${relFile}`);
         if (hash) {
@@ -205,4 +206,22 @@ test('Portrait image asset exists, has alt attributes, and is used in pages and 
 
   const indexHtml = read('index.html');
   assert.ok(indexHtml.includes('alt="Portrait of Saurav Bhattarai"'));
+});
+
+test('Contact cards avoid cosmetic ad-blocker class names (social-*)', () => {
+  const indexHtml = read('index.html');
+  const pagesCss = read('assets/css/pages.css');
+  const blockedPatterns = [
+    /\bsocial-card\b/,
+    /\bsocial-left\b/,
+    /\bsocial-actions\b/,
+    /\bsocial-icon\b/,
+    /\bsocials-grid\b/,
+    /\bhero-social-link\b/,
+    /\bhero-meta-socials\b/,
+  ];
+  for (const pattern of blockedPatterns) {
+    assert.ok(!pattern.test(indexHtml), `index.html contains filter-prone class: ${pattern}`);
+    assert.ok(!pattern.test(pagesCss), `pages.css contains filter-prone class: ${pattern}`);
+  }
 });
