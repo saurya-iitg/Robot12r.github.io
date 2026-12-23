@@ -1,487 +1,790 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saurav Bhattarai | Data Science & AI Leader</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/feather-icons"></script>
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        amber: {
-                            500: '#f59e0b',
-                        },
-                        dark: {
-                            900: '#0f172a',
-                            800: '#1e293b',
-                            700: '#334155',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        body {
-            font-family: 'Inter', sans-serif;
-            scroll-behavior: smooth;
-        }
-        .glow-text {
-            text-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
-        }
-        .section-divider {
-            height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.5), transparent);
-        }
-        .timeline-dot {
-            position: absolute;
-            left: -6px;
-            top: 8px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background-color: #f59e0b;
-            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saurav Bhattarai — Data Science, AI &amp; Post-Quantum Cybersecurity</title>
+  <meta name="description" content="Personal portfolio of Saurav Bhattarai — BSc (Hons.) Data Science & AI at IIT Guwahati, Chief Technical Officer, Ecommerce Founder, and Post-Quantum Cryptography builder.">
+  <meta name="author" content="Saurav Bhattarai">
+  <meta name="theme-color" content="#070b14">
+  <meta property="og:title" content="Saurav Bhattarai — Data Science, AI &amp; Post-Quantum Cybersecurity">
+  <meta property="og:description" content="Personal portfolio of Saurav Bhattarai — BSc (Hons.) Data Science & AI at IIT Guwahati, Chief Technical Officer, Ecommerce Founder, and Post-Quantum Cryptography builder.">
+  <meta property="og:image" content="assets/img/saurav-portrait.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="assets/img/saurav-portrait.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='55%25' stop-color='%23818cf8'/%3E%3Cstop offset='100%25' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='26' fill='%2304060c'%3ESB%3C/text%3E%3C/svg%3E">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('sb-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
 </head>
-<body class="bg-dark-900 text-gray-200 min-h-screen">
-    <!-- Navigation -->
-    <nav class="fixed w-full bg-dark-800/90 backdrop-blur-sm z-50 border-b border-amber-500/20">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center">
-                    <span class="text-xl font-bold text-amber-500">SB</span>
-                </div>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#about" class="text-gray-300 hover:text-amber-500 transition">About</a>
-                    <a href="#experience" class="text-gray-300 hover:text-amber-500 transition">Experience</a>
-                    <a href="#education" class="text-gray-300 hover:text-amber-500 transition">Education</a>
-                    <a href="#skills" class="text-gray-300 hover:text-amber-500 transition">Skills</a>
-                    <a href="#contact" class="text-gray-300 hover:text-amber-500 transition">Contact</a>
-                </div>
-                <div class="md:hidden flex items-center">
-                    <button id="menu-btn" class="text-gray-300 hover:text-amber-500">
-                        <i data-feather="menu"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden fixed inset-0 bg-dark-900/95 z-40 pt-20 px-4">
-        <div class="flex flex-col space-y-6 text-center">
-            <a href="#about" class="text-2xl text-gray-300 hover:text-amber-500 transition">About</a>
-            <a href="#experience" class="text-2xl text-gray-300 hover:text-amber-500 transition">Experience</a>
-            <a href="#education" class="text-2xl text-gray-300 hover:text-amber-500 transition">Education</a>
-            <a href="#skills" class="text-2xl text-gray-300 hover:text-amber-500 transition">Skills</a>
-            <a href="#contact" class="text-2xl text-gray-300 hover:text-amber-500 transition">Contact</a>
-            <button class="mt-8 px-6 py-3 bg-amber-500 text-dark-900 font-semibold rounded-lg hover:bg-amber-600 transition">
-                Download Resume
-            </button>
-        </div>
+  <!-- Ambient Animated Quantum Canvas & Aurora Backdrop -->
+  <canvas id="quantum-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="aurora-blob aurora-blob--1"></div>
+    <div class="aurora-blob aurora-blob--2"></div>
+    <div class="aurora-blob aurora-blob--3"></div>
+  </div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Saurav Bhattarai Home">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/img/saurav-portrait.jpg" alt=""></span>
+        <span class="brand-name">Saurav Bhattarai</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Socials</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cmd-btn" id="open-palette-btn" aria-label="Open command palette">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="cmd-label">Commands</span>
+          <span class="cmd-kbd">Ctrl K</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle Light / Dark theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
     </div>
+  </header>
 
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="#about" class="nav-link">About &amp; Education</a>
+    <a href="#experience" class="nav-link">Experience</a>
+    <a href="#projects" class="nav-link">Projects</a>
+    <a href="#skills" class="nav-link">Technical Skills</a>
+    <a href="#contact" class="nav-link">Socials &amp; Contact</a>
+    <a href="terms.html" class="nav-link">Terms of Service</a>
+    <a href="privacy.html" class="nav-link">Privacy Policy</a>
+  </nav>
+
+  <main id="main-content">
     <!-- Hero Section -->
-    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="flex flex-col md:flex-row items-center">
-            <div class="md:w-1/2 mb-10 md:mb-0">
-                <h1 class="text-4xl md:text-5xl font-bold mb-4 glow-text">Saurav Bhattarai</h1>
-                <h2 class="text-xl md:text-2xl text-amber-500 italic mb-6">Data Science & AI Leader | Founding Operations Expert | Healthcare Technology Innovator</h2>
-                <p class="text-lg text-gray-300 mb-8">
-                    Visionary technology leader with a proven track record of transforming traditional businesses into data-driven, scalable operations.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="#contact" class="px-6 py-3 bg-amber-500 text-dark-900 font-semibold rounded-lg hover:bg-amber-600 transition">
-                        Contact Me
-                    </a>
-                    <button class="px-6 py-3 border border-amber-500 text-amber-500 font-semibold rounded-lg hover:bg-amber-500/10 transition">
-                        Download Resume
-                    </button>
-                </div>
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-enter">
+              <span class="status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>BSc (Hons.) Data Science &amp; AI &bull; IIT Guwahati</span>
+              </span>
             </div>
-            <div class="md:w-1/2 flex justify-center">
-                <div class="relative">
-                    <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-amber-500/30">
-                        <img src="http://static.photos/technology/640x360/42" alt="Saurav Bhattarai" class="w-full h-full object-cover">
-                    </div>
-                    <div class="absolute -bottom-4 -right-4 bg-amber-500 text-dark-900 px-4 py-2 rounded-lg font-bold">
-                        Available for Startup roles.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="section-divider my-8"></div>
-        <h2 class="text-3xl font-bold mb-8 text-center glow-text">Executive Summary</h2>
-        <div class="bg-dark-800 rounded-xl p-8 shadow-lg">
-            <p class="text-lg mb-6">
-                Exceptional at taking complex, ambiguous challenges and systematically building scalable solutions — exactly what Next billion dollar solution should look like.
+            <h1 class="hero-title hero-enter hero-enter-2">Saurav<br>Bhattarai</h1>
+
+            <div class="hero-role-row hero-enter hero-enter-3" aria-live="polite">
+              <span class="hero-role-prefix">&gt;_</span>
+              <span id="cipher-role">Data Science &amp; AI Student</span>
+              <span class="cipher-caret" aria-hidden="true"></span>
+            </div>
+
+            <p class="hero-summary hero-enter hero-enter-4">
+              Highly motivated and detail-oriented professional with a strong foundation in Data Science and Artificial Intelligence. Proven track record of revolutionizing industries through innovative solutions. Skilled in Cybersecurity, DevOps, and AI-related fields.
             </p>
-            <div class="grid md:grid-cols-2 gap-8">
+
+            <div class="hero-actions hero-enter hero-enter-5">
+              <a href="#projects" class="btn btn-primary">
+                <span>Explore Projects</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="#contact" class="btn btn-secondary">Connect &amp; Socials</a>
+              <button type="button" class="btn btn-ghost" id="hero-print-btn">Print CV View</button>
+            </div>
+
+            <div class="hero-meta-socials hero-enter hero-enter-5">
+              <a href="https://github.com/kolavtz" target="_blank" rel="noopener noreferrer" class="hero-social-link" aria-label="GitHub profile">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.2.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                <span>kolavtz</span>
+              </a>
+              <a href="https://www.linkedin.com/in/sauravreal/" target="_blank" rel="noopener noreferrer" class="hero-social-link" aria-label="LinkedIn profile">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                <span>sauravreal</span>
+              </a>
+              <button type="button" class="hero-social-link" data-copy="sb@bhattaraisaurav.com.np" aria-label="Copy primary email">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>sb@bhattaraisaurav.com.np</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual hero-enter hero-enter-3">
+            <aside class="glass-card quantum-border quantum-core" data-tilt aria-label="Profile quick facts">
+              <div class="orbit-emblem">
+                <div class="orbit-ring" aria-hidden="true"></div>
+                <div class="orbit-ring orbit-ring--inner" aria-hidden="true"></div>
+                <div class="orbit-center">
+                  <img src="assets/img/saurav-portrait.jpg" alt="Portrait of Saurav Bhattarai" width="136" height="136" decoding="async">
+                </div>
+              </div>
+              <div class="core-specs">
+                <div class="core-spec-row">
+                  <span class="core-spec-key">ROLE</span>
+                  <span class="core-spec-val">CTO &amp; Founder</span>
+                </div>
+                <div class="core-spec-row">
+                  <span class="core-spec-key">FOCUS</span>
+                  <span class="core-spec-val">PQC &bull; AI &bull; Cyber</span>
+                </div>
+                <div class="core-spec-row">
+                  <span class="core-spec-key">CAMPUS</span>
+                  <span class="core-spec-val">IIT Guwahati</span>
+                </div>
+                <div class="core-spec-row">
+                  <span class="core-spec-key">STANDARDS</span>
+                  <span class="core-spec-val">NIST FIPS 203/204/205</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Animated Metrics Strip -->
+        <div class="stats-grid reveal">
+          <div class="glass-card stat-card">
+            <div class="stat-value" data-counter="28" data-prefix="+" data-suffix="%">+28%</div>
+            <div class="stat-label">YoY Value Increase</div>
+            <div class="stat-detail">Betterliving digitization &amp; market study</div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-value" data-counter="100" data-prefix="~">~100</div>
+            <div class="stat-label">Coursera Certifications</div>
+            <div class="stat-detail">Cybersecurity, AI &amp; related areas</div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-value">FIPS 203–205</div>
+            <div class="stat-label">PQC Compliance</div>
+            <div class="stat-detail">Quantum Shield TLS scanner checks</div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-value" data-counter="2020" data-prefix="Since ">Since 2020</div>
+            <div class="stat-label">Leading Tech Teams</div>
+            <div class="stat-detail">CTO &amp; Ecommerce founder experience</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About, Education, Certifications, Coursework & Achievements -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 / Profile &amp; Foundations</span>
+          <h2 class="section-title">Academic Rigor Meets Real-World Execution</h2>
+          <p class="section-subtitle">
+            Combining mathematical foundations from IIT Guwahati with hands-on leadership across digitization, cybersecurity, cloud, and AI workflows.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Education Card -->
+          <article class="glass-card bento-card bento-span-7 reveal">
+            <span class="card-kicker">Education</span>
+            <h3 class="card-title">Academic Credentials</h3>
+            <div class="edu-list">
+              <div class="edu-item">
                 <div>
-                    <h3 class="text-xl font-semibold mb-4 text-amber-500">Current Focus</h3>
-                    <ul class="space-y-3">
-                        <li class="flex items-start">
-                            <i data-feather="chevron-right" class="text-amber-500 mr-2 mt-1"></i>
-                            <span>Pursuing advanced education at <strong>IIT Guwahati</strong></span>
-                        </li>
-                        <li class="flex items-start">
-                            <i data-feather="chevron-right" class="text-amber-500 mr-2 mt-1"></i>
-                            <span>Serving as <strong>CTO of a growing startup</strong></span>
-                        </li>
-                    </ul>
+                  <div class="edu-degree">BSc (Hons.) Data Science and AI</div>
+                  <div class="edu-school">Indian Institute of Technology, Guwahati</div>
+                  <div class="edu-note">Roll No.: 24035010817</div>
+                </div>
+                <div class="edu-meta">
+                  <div class="edu-score">CGPA: 7.1</div>
+                  <div class="edu-year">2024 – 2028</div>
+                </div>
+              </div>
+              <div class="edu-item">
+                <div>
+                  <div class="edu-degree">Year 12 / Senior Secondary</div>
+                  <div class="edu-school">St Lawrence High School</div>
+                  <div class="edu-note">Senior Secondary Education</div>
+                </div>
+                <div class="edu-meta">
+                  <div class="edu-score">81%</div>
+                  <div class="edu-year">2019 – 2021</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Certifications Card -->
+          <article class="glass-card bento-card bento-span-5 reveal reveal-delay-1">
+            <span class="card-kicker">Certifications</span>
+            <h3 class="card-title">Continuous Learning</h3>
+            <div class="cert-highlight">
+              <span class="cert-big">~100</span>
+              <span class="tag tag--emerald">Coursera</span>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 0.94rem;">
+              Completed almost 100 online Coursera certifications spanning Cybersecurity, Artificial Intelligence, and related technical disciplines.
+            </p>
+            <div class="chip-row">
+              <span class="tag tag--cyan">Cybersecurity</span>
+              <span class="tag tag--violet">AI &amp; Data</span>
+              <span class="tag">Cloud &amp; Ops</span>
+            </div>
+          </article>
+
+          <!-- Key Courses Taken -->
+          <article class="glass-card bento-card bento-span-6 reveal reveal-delay-1">
+            <span class="card-kicker">Key Courses Taken</span>
+            <h3 class="card-title">Core Curriculum</h3>
+            <p style="color: var(--text-secondary); font-size: 0.92rem;">
+              Foundational quantitative, algorithmic, and communication coursework informing my engineering and research work:
+            </p>
+            <div class="chip-row">
+              <span class="tag tag--cyan">Linear Algebra</span>
+              <span class="tag tag--cyan">Statistics</span>
+              <span class="tag tag--violet">Econometrics</span>
+              <span class="tag tag--violet">Optimizations</span>
+              <span class="tag tag--emerald">Algorithms</span>
+              <span class="tag">Social media tools and Techniques</span>
+            </div>
+          </article>
+
+          <!-- Achievements -->
+          <article class="glass-card bento-card bento-span-6 reveal reveal-delay-2">
+            <span class="card-kicker">Achievements</span>
+            <h3 class="card-title">Model United Nations &amp; Recognition</h3>
+            <div class="achievement-list">
+              <div class="achievement-item">
+                <div>
+                  <div class="achievement-title">Best Speaker</div>
+                  <div class="achievement-event">Sustainable Development Goals Model United Nations</div>
+                </div>
+                <span class="achievement-year">2019</span>
+              </div>
+              <div class="achievement-item">
+                <div>
+                  <div class="achievement-title">Judging Panel Member</div>
+                  <div class="achievement-event">Reliance Model United Nations</div>
+                </div>
+                <span class="achievement-year">2019</span>
+              </div>
+              <div class="achievement-item">
+                <div>
+                  <div class="achievement-title">Participant</div>
+                  <div class="achievement-event">Indian International Model United Nations</div>
+                </div>
+                <span class="achievement-year">2017</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 / Leadership &amp; Ventures</span>
+          <h2 class="section-title">Experience Timeline</h2>
+          <p class="section-subtitle">
+            Leading engineering transformation and building full-stack operational ventures from the ground up.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-head">
+                <div>
+                  <h3 class="timeline-role">Chief Technical Officer</h3>
+                  <div class="timeline-company">Betterliving Group of Companies</div>
+                </div>
+                <div class="timeline-badges">
+                  <span class="tag tag--emerald">+28% YoY Value</span>
+                  <span class="tag">July 2020 – Present</span>
+                </div>
+              </div>
+              <p class="timeline-desc">
+                Led the technical team in construction and interior designing business with YoY value increase of 28% by digitization and market dynamics study.
+              </p>
+              <div class="chip-row">
+                <span class="tag tag--cyan">Technical Leadership</span>
+                <span class="tag">Digitization</span>
+                <span class="tag">Market Dynamics Study</span>
+                <span class="tag">Construction &amp; Interiors</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal reveal-delay-1">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <div class="timeline-head">
+                <div>
+                  <h3 class="timeline-role">Founder</h3>
+                  <div class="timeline-company">Ecommerce</div>
+                </div>
+                <div class="timeline-badges">
+                  <span class="tag tag--violet">Operations &amp; Infra</span>
+                  <span class="tag">2022 – Present</span>
+                </div>
+              </div>
+              <p class="timeline-desc">
+                Founded and managed an ecommerce business, overseeing full operations and technical infrastructure.
+              </p>
+              <div class="chip-row">
+                <span class="tag tag--violet">Entrepreneurship</span>
+                <span class="tag">Full Operations</span>
+                <span class="tag">Technical Infrastructure</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 / Engineering Builds</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">
+            Security-first platforms tackling post-quantum cryptography readiness and privacy-preserving AI document workflows. Click <strong>Inspect Architecture</strong> for an interactive preview.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Quantum Shield -->
+          <article class="glass-card quantum-border project-card reveal" data-tilt>
+            <div class="project-top">
+              <div class="project-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <span class="tag tag--cyan">NIST PQC &bull; FIPS 203/204/205</span>
+            </div>
+
+            <div>
+              <h3 class="project-title">Quantum Shield – Quantum-Safe TLS Scanner</h3>
+              <p class="project-subtitle">Post-Quantum Cryptography Readiness Platform</p>
+            </div>
+
+            <p class="project-summary">
+              A comprehensive scanner that discovers cryptographic assets on public-facing systems, generates a Cryptographic Bill of Materials (CBOM), validates NIST PQC compliance (FIPS 203/204/205), and issues Quantum-Safe labels with actionable migration recommendations.
+            </p>
+
+            <div class="chip-row">
+              <span class="tag">TLS Discovery</span>
+              <span class="tag">CBOM</span>
+              <span class="tag tag--cyan">FIPS 203</span>
+              <span class="tag tag--cyan">FIPS 204</span>
+              <span class="tag tag--cyan">FIPS 205</span>
+            </div>
+
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-project="quantum-shield">Inspect Architecture</button>
+              <a href="https://github.com/kolavtz/molten-rocket-quantum_scanner" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <span>View on GitHub</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2: AI-Based Bills and Legal Documents Scanner -->
+          <article class="glass-card quantum-border quantum-border--violet project-card reveal reveal-delay-1" data-tilt>
+            <div class="project-top">
+              <div class="project-icon project-icon--violet" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+              </div>
+              <span class="tag tag--violet">Onsite AI &bull; CSV Export</span>
+            </div>
+
+            <div>
+              <h3 class="project-title">AI-Based Bills and Legal Documents Scanner</h3>
+              <p class="project-subtitle">Privacy-First Document Retrieval &amp; Extraction Pipeline</p>
+            </div>
+
+            <p class="project-summary">
+              Supports CSV export for bills and legal documents like contracts. Designed using an onsite model to ensure corporate data sensitivity and privacy. Capable of connecting with large model providers like OpenAI, Claude, or Grok for inference, tailored for localized and secure workflow applications.
+            </p>
+
+            <div class="chip-row">
+              <span class="tag">CSV Export</span>
+              <span class="tag tag--violet">Onsite Model</span>
+              <span class="tag">OpenAI</span>
+              <span class="tag">Claude</span>
+              <span class="tag">Grok</span>
+            </div>
+
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-project="ai-doc-scanner">Inspect Architecture</button>
+              <a href="https://github.com/kolavtz/doc-retrieval-pipeline" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <span>View on GitHub</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Matrix -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 / Technical Arsenal</span>
+          <h2 class="section-title">Skills &amp; Domains</h2>
+          <p class="section-subtitle">
+            Filter across cybersecurity, cloud infrastructure, programming, systems operations, and creative disciplines.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter technical skills">
+          <button type="button" class="filter-chip is-active" data-skill-filter="all" role="tab" aria-selected="true">All Domains</button>
+          <button type="button" class="filter-chip" data-skill-filter="cybersecurity" role="tab" aria-selected="false">Cybersecurity</button>
+          <button type="button" class="filter-chip" data-skill-filter="cloud" role="tab" aria-selected="false">Cloud Platforms</button>
+          <button type="button" class="filter-chip" data-skill-filter="programming" role="tab" aria-selected="false">Programming &amp; OS</button>
+          <button type="button" class="filter-chip" data-skill-filter="devops" role="tab" aria-selected="false">DevOps</button>
+          <button type="button" class="filter-chip" data-skill-filter="creative" role="tab" aria-selected="false">AI &amp; Other</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <article class="glass-card skill-card reveal" data-skill-group="cybersecurity">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">Cybersecurity</h3>
+              <span class="skill-count">3 areas</span>
+            </div>
+            <div class="skill-list">
+              <span class="skill-pill">Cyber Investigations</span>
+              <span class="skill-pill">Next-gen firewall</span>
+              <span class="skill-pill">US NICE / NIST &amp; US government frameworks</span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal reveal-delay-1" data-skill-group="cloud">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">Cloud Platforms</h3>
+              <span class="skill-count">4 items</span>
+            </div>
+            <div class="skill-list">
+              <span class="skill-pill">Amazon Web Services (AWS)</span>
+              <span class="skill-pill">Microsoft Azure</span>
+              <span class="skill-pill">Google Cloud Platform (GCP)</span>
+              <span class="skill-pill">Compute Engine</span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal reveal-delay-2" data-skill-group="programming">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">Programming</h3>
+              <span class="skill-count">3 items</span>
+            </div>
+            <div class="skill-list">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">HTML5</span>
+              <span class="skill-pill">CSS</span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal" data-skill-group="programming">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">Operating Systems</h3>
+              <span class="skill-count">1 item</span>
+            </div>
+            <div class="skill-list">
+              <span class="skill-pill">Linux</span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal reveal-delay-1" data-skill-group="devops">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">DevOps</h3>
+              <span class="skill-count">2 items</span>
+            </div>
+            <div class="skill-list">
+              <span class="skill-pill">Distribution centre management</span>
+              <span class="skill-pill">Installing computer software and hardware</span>
+            </div>
+          </article>
+
+          <article class="glass-card skill-card reveal reveal-delay-2" data-skill-group="creative">
+            <div class="skill-card-head">
+              <h3 class="skill-card-title">AI &amp; Other Fields</h3>
+              <span class="skill-count">3 items</span>
+            </div>
+            <div class="skill-list">
+              <span class="skill-pill">Advanced skills in Photography</span>
+              <span class="skill-pill">Photoshop</span>
+              <span class="skill-pill">WordPress</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Socials & Contact Hub -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05 / Connect</span>
+          <h2 class="section-title">Socials &amp; Direct Contact</h2>
+          <p class="section-subtitle">
+            Reach out for collaborations, cybersecurity &amp; PQC discussions, AI engineering, or academic correspondence.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="socials-grid reveal">
+            <!-- GitHub -->
+            <div class="glass-card social-card">
+              <div class="social-left">
+                <div class="social-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.2.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                </div>
+                <div class="social-meta">
+                  <div class="social-label">GitHub</div>
+                  <div class="social-handle">github.com/kolavtz</div>
+                </div>
+              </div>
+              <div class="social-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-copy="https://github.com/kolavtz">Copy</button>
+                <a href="https://github.com/kolavtz" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open</a>
+              </div>
+            </div>
+
+            <!-- LinkedIn -->
+            <div class="glass-card social-card">
+              <div class="social-left">
+                <div class="social-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                </div>
+                <div class="social-meta">
+                  <div class="social-label">LinkedIn</div>
+                  <div class="social-handle">linkedin.com/in/sauravreal/</div>
+                </div>
+              </div>
+              <div class="social-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-copy="https://www.linkedin.com/in/sauravreal/">Copy</button>
+                <a href="https://www.linkedin.com/in/sauravreal/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open</a>
+              </div>
+            </div>
+
+            <!-- Primary Email -->
+            <div class="glass-card social-card">
+              <div class="social-left">
+                <div class="social-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </div>
+                <div class="social-meta">
+                  <div class="social-label">Direct Email</div>
+                  <div class="social-handle">sb@bhattaraisaurav.com.np</div>
+                </div>
+              </div>
+              <div class="social-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-copy="sb@bhattaraisaurav.com.np">Copy</button>
+                <a href="mailto:sb@bhattaraisaurav.com.np" class="btn btn-secondary btn-sm">Email</a>
+              </div>
+            </div>
+
+            <!-- IITG Email -->
+            <div class="glass-card social-card">
+              <div class="social-left">
+                <div class="social-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <div class="social-meta">
+                  <div class="social-label">IIT Guwahati Email</div>
+                  <div class="social-handle">s.bhattarai@op.iitg.ac.in</div>
+                </div>
+              </div>
+              <div class="social-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-copy="s.bhattarai@op.iitg.ac.in">Copy</button>
+                <a href="mailto:s.bhattarai@op.iitg.ac.in" class="btn btn-secondary btn-sm">Email</a>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="glass-card social-card">
+              <div class="social-left">
+                <div class="social-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div class="social-meta">
+                  <div class="social-label">Phone</div>
+                  <div class="social-handle">9767222155</div>
+                </div>
+              </div>
+              <div class="social-actions">
+                <button type="button" class="btn btn-ghost btn-sm" data-copy="9767222155">Copy</button>
+                <a href="tel:9767222155" class="btn btn-secondary btn-sm">Call</a>
+              </div>
+            </div>
+
+            <!-- vCard Download -->
+            <div class="glass-card vcard-bar">
+              <div class="vcard-left">
+                <div class="vcard-avatar" aria-hidden="true">
+                  <img src="assets/img/saurav-portrait.jpg" alt="" loading="lazy" decoding="async">
                 </div>
                 <div>
-                    <h3 class="text-xl font-semibold mb-4 text-amber-500">Core Competencies</h3>
-                    <ul class="space-y-3">
-                        <li class="flex items-start">
-                            <i data-feather="chevron-right" class="text-amber-500 mr-2 mt-1"></i>
-                            <span>Operations & Market Entry Strategy</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i data-feather="chevron-right" class="text-amber-500 mr-2 mt-1"></i>
-                            <span>AI/ML & Healthcare Technology</span>
-                        </li>
-                        <li class="flex items-start">
-                            <i data-feather="chevron-right" class="text-amber-500 mr-2 mt-1"></i>
-                            <span>Cross-functional Leadership</span>
-                        </li>
-                    </ul>
+                  <div class="social-label">Save Contact Card (.vcf)</div>
+                  <div class="stat-detail">Generated locally in your browser &mdash; no tracking.</div>
                 </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="download-vcard-btn">Download vCard</button>
             </div>
-        </div>
-    </section>
+          </div>
 
-    <!-- Experience Section -->
-    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="section-divider my-8"></div>
-        <h2 class="text-3xl font-bold mb-12 text-center glow-text">Leadership & Operations Experience</h2>
-        
-        <div class="relative">
-            <!-- Timeline line -->
-            <div class="absolute left-4 md:left-1/2 h-full w-0.5 bg-amber-500/30"></div>
-            
-            <!-- Timeline item 1 -->
-            <div class="mb-16 flex flex-col md:flex-row justify-between items-start relative">
-                <div class="md:w-5/12 mb-6 md:mb-0 md:pr-8">
-                    <div class="bg-dark-800 p-6 rounded-xl shadow-lg">
-                        <h3 class="text-xl font-bold text-amber-500 mb-2">Chief Technology Officer</h3>
-                        <p class="text-gray-400 mb-2">Betterliving Group Pvt. Ltd. | Feb 2022 – Present</p>
-                        <ul class="space-y-3 mt-4">
-                            <li class="flex">
-                                <i data-feather="check" class="text-amber-500 mr-2 mt-1"></i>
-                                <span>Digital transformation to data-driven e-commerce platform</span>
-                            </li>
-                            <li class="flex">
-                                <i data-feather="check" class="text-amber-500 mr-2 mt-1"></i>
-                                <span>End-to-end cloud infrastructure on Google Cloud Platform</span>
-                            </li>
-                            <li class="flex">
-                                <i data-feather="check" class="text-amber-500 mr-2 mt-1"></i>
-                                <span>Automated workflows reducing manual operations by 80%</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="hidden md:block md:w-2/12 flex justify-center">
-                    <div class="relative h-full flex items-center justify-center">
-                        <div class="timeline-dot"></div>
-                    </div>
-                </div>
-                <div class="md:w-5/12 md:pl-8">
-                    <div class="bg-dark-800 p-6 rounded-xl shadow-lg">
-                        <h3 class="text-xl font-bold text-amber-500 mb-2">Key Achievements</h3>
-                        <ul class="space-y-3">
-                            <li class="flex">
-                                <i data-feather="award" class="text-amber-500 mr-2 mt-1"></i>
-                                <span>Built high-performing technical teams from scratch</span>
-                            </li>
-                            <li class="flex">
-                                <i data-feather="award" class="text-amber-500 mr-2 mt-1"></i>
-                                <span>AI-powered business intelligence for predictive analytics</span>
-                            </li>
-                            <li class="flex">
-                                <i data-feather="award" class="text-amber-500 mr-2 mt-1"></i>
-                                <span>Cross-functional operations management (supply chain, CX)</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- More timeline items would go here -->
-        </div>
-    </section>
-
-    <!-- Education Section -->
-    <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="section-divider my-8"></div>
-        <h2 class="text-3xl font-bold mb-12 text-center glow-text">Education & Continuous Learning</h2>
-        
-        <div class="grid md:grid-cols-2 gap-8">
-            <!-- Education Card 1 -->
-            <div class="bg-dark-800 rounded-xl p-8 shadow-lg hover:border-l-4 hover:border-amber-500 transition">
-                <h3 class="text-xl font-bold text-amber-500 mb-2">Bachelor of Science in Data Science & AI</h3>
-                <p class="text-gray-400 mb-4">IIT Guwahati | 2024 – Present</p>
-                <ul class="space-y-2">
-                    <li class="flex items-start">
-                        <i data-feather="book" class="text-amber-500 mr-2 mt-1"></i>
-                        <span>Relevant coursework: AI/ML, healthcare informatics, data engineering</span>
-                    </li>
-                </ul>
-            </div>
-            
-            <!-- Education Card 2 -->
-            <div class="bg-dark-800 rounded-xl p-8 shadow-lg hover:border-l-4 hover:border-amber-500 transition">
-                <h3 class="text-xl font-bold text-amber-500 mb-2">Advanced Sanskrit Studies</h3>
-                <p class="text-gray-400 mb-4">Nepal Sanskrit University | 2023 – 2024</p>
-            </div>
-            
-            <!-- Education Card 3 -->
-            <div class="bg-dark-800 rounded-xl p-8 shadow-lg hover:border-l-4 hover:border-amber-500 transition">
-                <h3 class="text-xl font-bold text-amber-500 mb-2">High School Diploma (Science Focus)</h3>
-                <p class="text-gray-400 mb-4">St. Lawrence High School | 2020 – 2022</p>
-            </div>
-            
-            <!-- Education Card 4 -->
-            <div class="bg-dark-800 rounded-xl p-8 shadow-lg hover:border-l-4 hover:border-amber-500 transition">
-                <h3 class="text-xl font-bold text-amber-500 mb-2">Professional Development</h3>
-                <ul class="space-y-2">
-                    <li class="flex items-start">
-                        <i data-feather="certificate" class="text-amber-500 mr-2 mt-1"></i>
-                        <span>100+ certifications (Coursera, healthcare & tech programs)</span>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="section-divider my-8"></div>
-        <h2 class="text-3xl font-bold mb-12 text-center glow-text">Technical Expertise</h2>
-        
-        <div class="grid md:grid-cols-3 gap-8">
-            <!-- Skill Category 1 -->
-            <div class="bg-dark-800 rounded-xl p-8 shadow-lg">
-                <div class="flex items-center mb-4">
-                    <i data-feather="cpu" class="text-amber-500 mr-3"></i>
-                    <h3 class="text-xl font-bold">AI & Healthcare Tech</h3>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">Clinical AI Systems</span>
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">ML Pipelines</span>
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">Data Analytics</span>
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">Computer Vision</span>
-                </div>
-            </div>
-            
-            <!-- Skill Category 2 -->
-            <div class="bg-dark-800 rounded-xl p-8 shadow-lg">
-                <div class="flex items-center mb-4">
-                    <i data-feather="cloud" class="text-amber-500 mr-3"></i>
-                    <h3 class="text-xl font-bold">Cloud & Infrastructure</h3>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">AWS</span>
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">Azure</span>
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">GCP</span>
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">DevOps</span>
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">Cybersecurity</span>
-                </div>
-            </div>
-            
-            <!-- Skill Category 3 -->
-            <div class="bg-dark-800 rounded-xl p-8 shadow-lg">
-                <div class="flex items-center mb-4">
-                    <i data-feather="code" class="text-amber-500 mr-3"></i>
-                    <h3 class="text-xl font-bold">Full-Stack Development</h3>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">Python</span>
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">JavaScript</span>
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">HTML/CSS</span>
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">WordPress</span>
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">Database Management</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="section-divider my-8"></div>
-        <h2 class="text-3xl font-bold mb-12 text-center glow-text">Project Portfolio</h2>
-        
-        <div class="grid md:grid-cols-2 gap-8">
-            <!-- Project 1 -->
-            <div class="bg-dark-800 rounded-xl p-8 shadow-lg hover:border-l-4 hover:border-amber-500 transition">
-                <h3 class="text-xl font-bold text-amber-500 mb-3">AI Generated Human Model for Social Media Influencer</h3>
-                <p class="text-gray-300 mb-4">Developed end-to-end AI system for creating realistic human avatars for digital marketing. Integrated computer vision, deep learning, and real-time rendering technologies.</p>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">AI/ML</span>
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">Computer Vision</span>
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">Deep Learning</span>
-                </div>
-            </div>
-            
-            <!-- Project 2 -->
-            <div class="bg-dark-800 rounded-xl p-8 shadow-lg hover:border-l-4 hover:border-amber-500 transition">
-                <h3 class="text-xl font-bold text-amber-500 mb-3">Intelligent Web Scraping System</h3>
-                <p class="text-gray-300 mb-4">Built automated system for document extraction and processing from complex websites. Implemented robust error handling and scalability features.</p>
-                <div class="flex flex-wrap gap-2">
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">Automation</span>
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">Web Scraping</span>
-                    <span class="px-3 py-1 bg-amber-500/10 text-amber-500 rounded-full">Data Processing</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div class="section-divider my-8"></div>
-        <h2 class="text-3xl font-bold mb-12 text-center glow-text">Get Connected</h2>
-        
-        <div class="grid md:grid-cols-2 gap-12">
+          <!-- Client-Side Mailto Composer -->
+          <div class="glass-card contact-form-card reveal reveal-delay-1">
             <div>
-                <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
-                <div class="space-y-4">
-                    <div class="flex items-start">
-                        <i data-feather="mail" class="text-amber-500 mr-4 mt-1"></i>
-                        <div>
-                            <h4 class="font-semibold">Email</h4>
-                            <p class="text-gray-300">sb@bhattaraisaurav.com.np</p>
-                            <p class="text-gray-300">sauravbhofficial@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start">
-                        <i data-feather="globe" class="text-amber-500 mr-4 mt-1"></i>
-                        <div>
-                            <h4 class="font-semibold">Website</h4>
-                            <p class="text-gray-300">bhattaraisaurav.com.np</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start">
-                        <i data-feather="map-pin" class="text-amber-500 mr-4 mt-1"></i>
-                        <div>
-                            <h4 class="font-semibold">Location</h4>
-                            <p class="text-gray-300">Available for immediate relocation to India operations</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <h3 class="text-2xl font-bold mt-10 mb-6">Connect With Me</h3>
-                <div class="flex space-x-4">
-                    <a href="https://www.facebook.com/sbhattarai11" class="w-12 h-12 rounded-full bg-dark-800 flex items-center justify-center hover:bg-amber-500 transition">
-                        <i data-feather="facebook"></i>
-                    </a>
-                    <a href="https://www.twitter.com/sauravbofficial" class="w-12 h-12 rounded-full bg-dark-800 flex items-center justify-center hover:bg-amber-500 transition">
-                        <i data-feather="twitter"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/sauravreal/" class="w-12 h-12 rounded-full bg-dark-800 flex items-center justify-center hover:bg-amber-500 transition">
-                        <i data-feather="linkedin"></i>
-                    </a>
-                    <a href="https://www.instagram.com/sauravbofficial" class="w-12 h-12 rounded-full bg-dark-800 flex items-center justify-center hover:bg-amber-500 transition">
-                        <i data-feather="instagram"></i>
-                    </a>
-                    <a href="https://www.dribbble.com/sauravbofficial" class="w-12 h-12 rounded-full bg-dark-800 flex items-center justify-center hover:bg-amber-500 transition">
-                        <i data-feather="dribbble"></i>
-                    </a>
-                </div>
+              <span class="card-kicker">Direct Message</span>
+              <h3 class="card-title">Compose via Email Client</h3>
             </div>
-            
-            <div>
-                <h3 class="text-2xl font-bold mb-6">Send a Message</h3>
-                <form class="space-y-6">
-                    <div>
-                        <label for="name" class="block mb-2">Name</label>
-                        <input type="text" id="name" class="w-full bg-dark-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500">
-                    </div>
-                    <div>
-                        <label for="email" class="block mb-2">Email</label>
-                        <input type="email" id="email" class="w-full bg-dark-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500">
-                    </div>
-                    <div>
-                        <label for="message" class="block mb-2">Message</label>
-                        <textarea id="message" rows="5" class="w-full bg-dark-800 border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-amber-500"></textarea>
-                    </div>
-                    <button type="submit" class="w-full px-6 py-3 bg-amber-500 text-dark-900 font-semibold rounded-lg hover:bg-amber-600 transition">
-                        Send Message
-                    </button>
-                </form>
-            </div>
+            <form id="contact-form" class="form-grid" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="contact-name">Your Name</label>
+                  <input type="text" id="contact-name" name="name" placeholder="Alex Sharma" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="contact-email">Your Email</label>
+                  <input type="email" id="contact-email" name="email" placeholder="alex@example.com" autocomplete="email" required>
+                </div>
+              </div>
+              <div class="field">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" name="subject" placeholder="Collaboration / PQC / AI Inquiry" required>
+              </div>
+              <div class="field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" placeholder="Tell me about your project, idea, or inquiry..." required></textarea>
+              </div>
+              <div class="form-error" id="form-error" role="alert" aria-live="polite"></div>
+              <button type="submit" class="btn btn-primary">
+                <span>Open in Email App</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </button>
+              <p class="form-note">
+                Privacy-first: This static website stores zero form data on any server. Submitting opens your default email client addressed to <strong>sb@bhattaraisaurav.com.np</strong>. See the <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.
+              </p>
+            </form>
+          </div>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="bg-dark-800 border-t border-amber-500/20 py-12">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-6 md:mb-0">
-                    <div class="flex items-center">
-                        <span class="text-xl font-bold text-amber-500">SB</span>
-                        <span class="ml-2 text-gray-400">Saurav Bhattarai</span>
-                    </div>
-                    <p class="mt-2 text-gray-500">Data Science & AI Leader</p>
-                </div>
-                
-                <div class="flex space-x-6">
-                    <a href="/privacy" class="text-gray-400 hover:text-amber-500 transition">Privacy Policy</a>
-                    <a href="#" class="text-gray-400 hover:text-amber-500 transition">Terms of Use</a>
-                    <a href="#" class="text-gray-400 hover:text-amber-500 transition">Disclaimer</a>
-                </div>
-            </div>
-            
-            <div class="mt-8 pt-8 border-t border-gray-800 text-center text-gray-500">
-                <p>&copy; 2023 Saurav Bhattarai. All rights reserved.</p>
-            </div>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand">
+            <span class="brand-mark" aria-hidden="true"><img src="assets/img/saurav-portrait.jpg" alt="" loading="lazy" decoding="async"></span>
+            <span class="brand-name">Saurav Bhattarai</span>
+          </a>
+          <p>BSc (Hons.) Data Science &amp; AI, IIT Guwahati &bull; Building resilient AI systems and post-quantum security tooling.</p>
         </div>
-    </footer>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="https://github.com/kolavtz" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/sauravreal/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Saurav Bhattarai. Built with pure HTML, CSS &amp; JavaScript.</span>
+        <div class="footer-legal">
+          <a href="terms.html">Terms of Service</a>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-    <script>
-        // Initialize Feather icons
-        feather.replace();
-        
-        // Mobile menu toggle
-        const menuBtn = document.getElementById('menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        
-        // Close mobile menu when clicking on a link
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-        
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    window.scrollTo({
-                        top: target.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
+  <!-- Interactive Project Deep-Dive Drawer -->
+  <div class="drawer-backdrop" id="project-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title" id="drawer-title">Project Details</h2>
+          <p class="drawer-subtitle" id="drawer-subtitle"></p>
+        </div>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close project drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p id="drawer-summary" style="color: var(--text-secondary); line-height: 1.7;"></p>
+      <div>
+        <h3 class="card-kicker" style="margin-bottom: 10px;">Key Capabilities</h3>
+        <ul class="drawer-highlights" id="drawer-highlights"></ul>
+      </div>
+      <div>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="terminal-title" id="drawer-terminal-title">Preview</span>
+          </div>
+          <div class="terminal-body" id="drawer-terminal-body"></div>
+        </div>
+        <p class="terminal-note" id="drawer-terminal-note"></p>
+      </div>
+      <div class="chip-row" id="drawer-tags"></div>
+      <div style="margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; gap: 10px;">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="drawer-repo-link">Open GitHub Repository</a>
+        <button type="button" class="btn btn-secondary" id="drawer-close-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl+K / Cmd+K) -->
+  <div class="palette-backdrop" id="palette-backdrop" role="dialog" aria-modal="true" aria-label="Command palette" aria-hidden="true">
+    <div class="palette-dialog">
+      <div class="palette-search-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-cyan); flex-shrink: 0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="palette-input" class="palette-input" placeholder="Search sections, projects, socials, legal, or actions..." autocomplete="off" spellcheck="false">
+      </div>
+      <div class="palette-list" id="palette-list" role="listbox"></div>
+      <div class="palette-footer">
+        <span>&uarr;&darr; navigate &bull; Enter select</span>
+        <span>Esc close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Region -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Vanilla JS Modules (file:// and http:// compatible) -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/canvas.js"></script>
+  <script src="assets/js/animations.js"></script>
+  <script src="assets/js/palette.js"></script>
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
